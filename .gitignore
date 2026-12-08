@@ -1,0 +1,8 @@
+.env
+secrets.h
+__pycache__/
+*.pyc
+node_modules/
+dist/
+.venv/
+.DS_Store

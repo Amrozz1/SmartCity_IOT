@@ -1,3 +1,7 @@
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 from fastapi import FastAPI, Depends, Header, HTTPException
 from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
@@ -10,8 +14,8 @@ import requests
 import uvicorn
 
 # -------------------- SUPABASE CONFIG --------------------
-SUPABASE_URL = "https://wczwmlhzsousesecnvnu.supabase.co"
-SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndjendtbGh6c291c2VzZWNudm51Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc1NjQxODQ5MSwiZXhwIjoyMDcxOTk0NDkxfQ.Nr5Y9O_0siANu87PPCWEr0jptn5nFyobmde_lBt-VRE"  # service_role
+SUPABASE_URL = os.environ["SUPABASE_URL"]
+SUPABASE_KEY = os.environ["SUPABASE_SERVICE_KEY"]  # keep server-side only
 supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY)
 
 SUPABASE_AUTH_URL = f"{SUPABASE_URL}/auth/v1/user"
@@ -28,10 +32,10 @@ def verify_token(authorization: str = Header(...)):
         raise HTTPException(status_code=401, detail="Not authenticated")
 
 # -------------------- MQTT CONFIG --------------------
-BROKER = "e10ae8e9b2d54a6d96198879f7d83758.s1.eu.hivemq.cloud"
+BROKER = os.environ["MQTT_BROKER"]
 PORT = 8883
-MQTT_USER = "hivemq.webclient.1756145271255"
-MQTT_PASS = "1KTtGo38;2$pMw:Ze>Fd"
+MQTT_USER = os.environ["MQTT_USER"]
+MQTT_PASS = os.environ["MQTT_PASS"]
 
 TOPIC_IR1 = "home/ir1"
 TOPIC_IR2 = "home/ir2"
@@ -138,7 +142,7 @@ Always use the tools. Do not explain unless required.
 
 llm = ChatGoogleGenerativeAI(
     model="gemini-2.5-flash",
-    google_api_key="AIzaSyAJyXzk6ZGyae-N6oQ_r49x5hGPi098gb8"
+    google_api_key=os.environ["GOOGLE_API_KEY"]
 )
 
 agent = initialize_agent(
