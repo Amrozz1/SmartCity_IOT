@@ -1,3 +1,7 @@
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
@@ -8,17 +12,17 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 import uvicorn
 from supabase import create_client, Client
 
-SUPABASE_URL = "https://wczwmlhzsousesecnvnu.supabase.co"
-SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndjendtbGh6c291c2VzZWNudm51Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc1NjQxODQ5MSwiZXhwIjoyMDcxOTk0NDkxfQ.Nr5Y9O_0siANu87PPCWEr0jptn5nFyobmde_lBt-VRE"
+SUPABASE_URL = os.environ["SUPABASE_URL"]
+SUPABASE_KEY = os.environ["SUPABASE_SERVICE_KEY"]  # keep server-side only
 
 supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY)
 
 
 # --- MQTT Setup ---
-BROKER = "e10ae8e9b2d54a6d96198879f7d83758.s1.eu.hivemq.cloud"
+BROKER = os.environ["MQTT_BROKER"]
 PORT = 8883
-MQTT_USER = "hivemq.webclient.1756145271255"
-MQTT_PASS = "1KTtGo38;2$pMw:Ze>Fd"
+MQTT_USER = os.environ["MQTT_USER"]
+MQTT_PASS = os.environ["MQTT_PASS"]
 
 # ✅ Match ESP32 topics
 TOPIC_IR1 = "home/ir1"
@@ -137,7 +141,7 @@ Rules:
 
 llm = ChatGoogleGenerativeAI(
     model="gemini-2.5-flash",
-    google_api_key="AIzaSyAJyXzk6ZGyae-N6oQ_r49x5hGPi098gb8"
+    google_api_key=os.environ["GOOGLE_API_KEY"]
 )
 
 agent = initialize_agent(
@@ -178,4 +182,4 @@ async def chat(request: ChatRequest):
         return JSONResponse({"error": str(e)}, status_code=500)
 
 if __name__ == "__main__":
-    uvicorn.run("bot:app", host="0.0.0.0", port=8000, reload=True)
+    uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=True)

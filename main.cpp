@@ -1,3 +1,4 @@
+#include "secrets.h"  // copy secrets.example.h to secrets.h and fill in your values
 #include <Arduino.h>
 #include <Wire.h>
 #include <LiquidCrystal_I2C.h>
@@ -7,14 +8,14 @@
 #include <PubSubClient.h>
 
 // ---------- WiFi ----------
-const char* WIFI_SSID     = "Lenovo-LOQ";     
-const char* WIFI_PASSWORD = "12345678";  
+// WIFI_SSID is defined in secrets.h
+// WIFI_PASSWORD is defined in secrets.h
 
 // ---------- HiveMQ Cloud ----------
-const char* MQTT_BROKER   = "e10ae8e9b2d54a6d96198879f7d83758.s1.eu.hivemq.cloud";  
+// MQTT_BROKER is defined in secrets.h
 const int   MQTT_PORT     = 8883;  
-const char* MQTT_USER     = "hivemq.webclient.1756145271255";     
-const char* MQTT_PASS     = "1KTtGo38;2$pMw:Ze>Fd";     
+// MQTT_USER is defined in secrets.h
+// MQTT_PASS is defined in secrets.h
 
 WiFiClientSecure secureClient;
 PubSubClient client(secureClient);
@@ -226,14 +227,14 @@ void loop() {
 // #include <PubSubClient.h>
 
 // // ---------- WiFi ----------
-// const char* WIFI_SSID     = "Lenovo-LOQ";     
-// const char* WIFI_PASSWORD = "12345678";  
+
+
 
 // // ---------- HiveMQ Cloud ----------
-// const char* MQTT_BROKER   = "e10ae8e9b2d54a6d96198879f7d83758.s1.eu.hivemq.cloud";  
+
 // const int   MQTT_PORT     = 8883;  
-// const char* MQTT_USER     = "hivemq.webclient.1756145271255";     
-// const char* MQTT_PASS     = "1KTtGo38;2$pMw:Ze>Fd";     
+
+
 
 // WiFiClientSecure secureClient;
 // PubSubClient client(secureClient);

@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pydantic
+paho-mqtt
+langchain
+langchain-google-genai
+supabase
+requests
+python-dotenv
